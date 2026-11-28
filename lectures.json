@@ -5,7 +5,7 @@
       "title": "Первая лекция",
       "summary": "Первое саммари",
       "url": "lectures/first-lec.html",
-      "locked": false
+      "locked": true
     }
   ]
 }
