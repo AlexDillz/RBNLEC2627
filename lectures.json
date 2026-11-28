@@ -2,8 +2,8 @@
   "lectures": [
     {
       "id": "first-lec",
-      "title": "тест",
-      "summary": "тест открытия лекции",
+      "title": "Первая лекция",
+      "summary": "Первое саммари",
       "url": "lectures/first-lec.html",
       "locked": false
     }
