@@ -2,10 +2,10 @@
   "lectures": [
     {
       "id": "first-lec",
-      "title": "Первая лекция",
-      "summary": "Тут будет информация о первой лекции",
+      "title": "тест",
+      "summary": "тест открытия лекции",
       "url": "lectures/first-lec.html",
-      "locked": true
+      "locked": false
     }
   ]
 }
