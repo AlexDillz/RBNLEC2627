@@ -1,7 +1,5 @@
 (async function () {
 
-  const DEV_MODE = false; // временно можно поставить true для локальной отладки
-
   // определение темы (темная/светлая)
   function detectTheme() {
     try {
@@ -120,10 +118,8 @@
     `;
   }
 
-  if (DEV_MODE) {
-    console.warn('⚠ protect-local.js: DEV_MODE включен - защита отключена');
-    return;
-  }
+  // Live Server показывает лекцию для проверки до публикации.
+  if (isLocal && location.protocol !== 'file:') return;
 
   if (isLocal) {
     renderOverlay(
