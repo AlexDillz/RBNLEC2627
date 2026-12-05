@@ -2,7 +2,7 @@
   "lectures": [
     {
       "id": "first-lec",
-      "title": "Тут будет название первой лецкии",
+      "title": "Тут будет название первой лекции",
       "summary": "А тут будет краткое описание первой лекции",
       "url": "lectures/first-lec.html",
       "locked": true
