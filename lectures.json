@@ -2,10 +2,10 @@
   "lectures": [
     {
       "id": "first-lec",
-      "title": "Тут будет вводная лекция",
-      "summary": "Первое саммари",
+      "title": "название первой лекции",
+      "summary": "под названием лекции и в сообщении в тг",
       "url": "lectures/first-lec.html",
-      "locked": false
+      "locked": true
     }
   ]
 }
