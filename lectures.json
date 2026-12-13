@@ -1,10 +1,24 @@
 {
   "lectures": [
     {
-      "id": "first-lec",
-      "title": "Тут будет название первой лекции",
-      "summary": "А тут будет краткое описание первой лекции",
-      "url": "lectures/first-lec.html",
+      "id": "vvod-lec",
+      "title": "Вводная лекция. Роль вожатого в лагере",
+      "summary": "Начало пути. Основы и ценности.",
+      "url": "lectures/vvod-lec.html",
+      "locked": true
+    },
+    {
+      "id": "security-tech",
+      "title": "Техника безопасности в лагере",
+      "summary": "Почему это важно.",
+      "url": "lectures/security-tech.html",
+      "locked": true
+    },
+    {
+      "id": "logic-shift-dev",
+      "title": "Логика развития лагерной смены",
+      "summary": "Структура. Ритм. Переходы.",
+      "url": "lectures/logic-shift-dev.html",
       "locked": true
     }
   ]
