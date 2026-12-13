@@ -718,3 +718,14 @@ body.contacts-page .close-card-btn{
 .lecture-card{
   position: relative; 
 }
+
+.person-main{ min-width:0; }
+.person-header-row{ flex-direction:column; align-items:flex-start; gap:6px; margin-bottom:8px; }
+.content .person-name{ margin:0; text-align:left; overflow-wrap:anywhere; }
+.person-statuses{ display:flex; flex-wrap:wrap; gap:6px; max-width:100%; }
+.person-status{ max-width:100%; overflow-wrap:anywhere; }
+.person-lecture-btn{ max-width:100%; overflow-wrap:anywhere; }
+@media (max-width:480px){
+  .person-card{ flex-direction:column; }
+  .person-main{ width:100%; }
+}
