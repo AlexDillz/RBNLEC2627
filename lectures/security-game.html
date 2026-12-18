@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7kGTQz91fBFLlbXueK2Spt0/9CrqX2Vn677c0vgkq+w='; frame-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Страшный сон комиссара</title>
+<style>body{margin:0;background:#111827;color:#fff;font:14px system-ui}header{padding:10px 16px}a{color:#fff}p{margin:6px 0}iframe{display:block;width:100%;height:calc(100dvh - 90px);min-height:400px;border:0}</style>
+</head>
+<body>
+<header><a href="security-tech.html">← Назад к лекции</a><p>Прогресс сохраняется автоматически в этом браузере.</p></header>
+<iframe src="../assets/games/security-tech/game.html" title="Игра Страшный сон комиссара" sandbox="allow-scripts" referrerpolicy="no-referrer" allow="camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; usb 'none'"></iframe>
+<script>
+const frame = document.querySelector('iframe');
+const keys = ['rubin_x_nightmare_save_v1', 'rubin_view_mode'];
+const prefix = 'rubin-security-game:';
+window.addEventListener('message', event => {
+  if (event.source !== frame.contentWindow || event.origin !== 'null') return;
+  const data = event.data;
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'rubin-game-ready') {
+    const values = {};
+    try { for (const key of keys) values[key] = localStorage.getItem(prefix + key); }
+    catch (_) { document.querySelector('header p').textContent = 'Браузер запретил сохранение. Прогресс доступен только в текущем сеансе.'; }
+    frame.contentWindow.postMessage({type:'rubin-game-init', values}, '*');
+  } else if (data.type === 'rubin-game-save' && keys.includes(data.key) && typeof data.value === 'string' && data.value.length <= 200000) {
+    try {
+      if (data.key === 'rubin_view_mode') {
+        if (!['mobile','desktop'].includes(data.value)) return;
+      } else {
+        const save = JSON.parse(data.value);
+        if (!save || typeof save !== 'object' || Array.isArray(save) || typeof save.nodeId !== 'string') return;
+      }
+      localStorage.setItem(prefix + data.key, data.value);
+    } catch (_) { document.querySelector('header p').textContent = 'Не удалось сохранить прогресс. Проверьте разрешения браузера и свободное место.'; }
+  }
+});
+</script>
+</body>
+</html>
