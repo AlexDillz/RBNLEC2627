@@ -729,3 +729,14 @@ body.contacts-page .close-card-btn{
   .person-card{ flex-direction:column; }
   .person-main{ width:100%; }
 }
+
+.lecture-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:12px;
+  min-width:0;
+}
+@media (max-width:640px){
+  .lecture-actions{ flex-direction:column; align-items:stretch; }
+}
